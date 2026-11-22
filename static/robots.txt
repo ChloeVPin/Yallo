@@ -1,0 +1,6 @@
+# Yallo! is free and open source. Everyone is welcome, crawlers included.
+
+User-agent: *
+Allow: /
+
+Sitemap: {{url}}/sitemap.xml

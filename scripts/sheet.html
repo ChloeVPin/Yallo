@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yallo · Drawing proofs</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; background: #f9f8f5; color: #272626; font: 14px/1.3 system-ui, sans-serif; }
+    main { max-width: 1600px; margin: auto; }
+    header, h2, .small, .large { display: flex; align-items: center; }
+    header { justify-content: space-between; gap: 1rem; border-bottom: 1px solid #aaa7a0; padding-bottom: 12px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 25px; letter-spacing: -.04em; }
+    header p { color: #56534d; font-size: 13px; }
+    h2 { gap: .6rem; margin: 14px 0 6px; font-size: 16px; }
+    h2 span { font-size: 12px; font-weight: 400; color: #655e55; }
+    .group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 304px), 1fr)); gap: 1px; background: #dddad4; border: 1px solid #dddad4; }
+    article { min-width: 0; background: white; padding: 8px 7px 4px; }
+    h3 { font-size: 13px; font-weight: 600; padding-left: 4px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .small { gap: 7px; }
+    .large { justify-content: space-around; }
+    svg { display: block; flex-shrink: 0; }
+    @media (max-width: 650px) { header { align-items: start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main><header><h1>Yallo drawing proofs</h1><p>Regular at 16, 24 and 32 px above. Light, Regular and Bold at 96 px below.</p></header></main>
+  <script src="../drawings.js"></script>
+  <script src="../icons.js"></script>
+  <script>
+    const main = document.querySelector('main');
+    for (const category of new Set(iconFamily.map(icon => icon.category))) {
+      const icons = iconFamily.filter(icon => icon.category === category);
+      const section = document.createElement('section');
+      const heading = document.createElement('h2');
+      heading.textContent = category;
+      const count = document.createElement('span');
+      count.textContent = icons.length;
+      heading.append(count);
+      const group = document.createElement('div');
+      group.className = 'group';
+      for (const icon of icons) {
+        const card = document.createElement('article');
+        const small = [16, 24, 32].map(size => iconSVG(icon, 1.15, size)).join('');
+        const large = [0.8, 1.15, 1.5].map(weight => iconSVG(icon, weight, 96)).join('');
+        card.innerHTML = '<div class="top"><h3>' + icon.name + '</h3><div class="small">' + small
+          + '</div></div><div class="large">' + large + '</div>';
+        group.append(card);
+      }
+      section.append(heading, group);
+      main.append(section);
+    }
+  </script>
+</body>
+</html>

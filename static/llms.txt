@@ -1,0 +1,27 @@
+# Yallo!
+
+> Yallo is a family of {{count}} original SVG icons. Each one is drawn as a few pen strokes on a 16-unit grid and comes in three stroke weights. The icons are free and open source under the MIT licence, and this site is their interactive specimen.
+
+- The family holds {{count}} drawings in 3 weights: {{svgs}} SVG files.
+- Weights are Light (stroke 0.8), Regular (1.15) and Bold (1.5), measured on a 16 by 16 viewBox.
+- Every icon is stroke only, with round caps and joins, and takes its colour from `currentColor`.
+- The icons are free for personal and commercial work, with no credit required. Keep the licence file if you redistribute the icon files.
+- The site is typeset in Allo by Josh Puckett, used under the SIL Open Font License 1.1.
+
+## Site
+
+- [Specimen]({{url}}/): posters that pair words with icons; select a word to open its icon
+- [The line]({{url}}/#workbench): one icon drawn large on its grid, with a stroke weight you can change
+- [Icon index]({{url}}/#collection): all {{count}} icons, searchable, filtered by category, shown at 16, 24, 32 or 48 pixels
+- [Download]({{url}}/yallo-icons.zip): every SVG in all three weights, as a zip
+- [Licence]({{url}}/LICENSE.txt): the MIT licence text
+- [Source](https://github.com/ChloeVPin/yallo): the drawings, the site and the contributor guide
+
+## Icons
+
+{{icons}}
+
+## Optional
+
+- [humans.txt]({{url}}/humans.txt): credits
+- [Allo typeface](https://allo.joshpuckett.me/): the typeface used on the site

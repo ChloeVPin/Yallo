@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Yallo README images</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Images for README.md, drawn at twice their size. Open with ?shot=hero or ?shot=sheet, and &theme=dark for GitHub's dark page.
+       Capture a 2400 px wide viewport; the body reports the height to use in its data-height. */
+    html{zoom:2;scrollbar-gutter:auto;overflow:hidden;background:var(--bg)}
+    :root{--bg:#fff;--fg:#201e21;--soft:#656168;--line:#dcdad3;--red:#e63f1e;--blue:#4a3fd0}
+    body{width:1200px;position:relative;overflow:hidden;background:var(--bg);color:var(--fg)}
+    :root.dark{--bg:#0d1117;--fg:#f0eee9;--soft:#9a968f;--line:#30363d;--red:#ff6a45;--blue:#9d94ff}
+    .hero{height:450px;position:relative}
+    .lead,.answer{position:absolute;display:flex;align-items:center;line-height:1;white-space:nowrap;letter-spacing:-.016em}
+    .lead{left:0;top:-6px;font-size:270px;font-weight:850;font-variation-settings:"ROND" 80;color:var(--red)}
+    .lead svg{width:1.107em;height:1.107em;margin-left:-.02em;translate:0 .19em}
+    .answer{right:4px;top:300px;font-size:128px;font-weight:200;font-variation-settings:"ROND" 30;color:var(--blue)}
+    .answer svg{width:.8em;height:.8em;margin-left:.09em}
+    .tally{position:absolute;left:8px;top:340px;font-size:25px;line-height:1.3;letter-spacing:-.018em;color:var(--soft)}
+    .tally strong{display:block;color:var(--fg);font-weight:650}
+    .sheet{padding:4px 0 8px}
+    .sheet h2{display:flex;align-items:baseline;gap:8px;margin:0;padding:18px 0 12px;border-top:1px solid var(--line);font-size:17px;font-weight:650;letter-spacing:-.01em}
+    .sheet h2 span{font-size:12px;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+    .sheet div{display:grid;grid-template-columns:repeat(24,1fr);row-gap:18px;justify-items:center;padding-bottom:22px}
+  </style>
+</head>
+<body>
+  <script src="../drawings.js"></script><script src="../icons.js"></script>
+  <script>
+    const ask = new URLSearchParams(location.search), pick = name => iconFamily.find(icon => icon.name === name);
+    document.documentElement.classList.toggle('dark', ask.get('theme') === 'dark');
+    if (ask.get('shot') === 'sheet') {
+      document.body.innerHTML = '<div class="sheet">' + iconCategories.map(name => {
+        const icons = iconFamily.filter(icon => icon.category === name);
+        return `<h2>${name}<span>${icons.length}</span></h2><div>${icons.map(icon => iconSVG(icon, 1.15, 24)).join('')}</div>`;
+      }).join('') + '</div>';
+    } else {
+      document.body.innerHTML = `<div class="hero"><div class="lead"><span>Yallo!</span>${iconSVG(pick('Tide'), .8)}</div>
+        <p class="tally"><strong>${iconFamily.length} icons, three weights.</strong>Free and open source.</p>
+        <div class="answer"><span>icons</span>${iconSVG(pick('Fold'), 1.5)}</div></div>`;
+    }
+    document.body.dataset.height = document.body.offsetHeight * 2;
+  </script>
+</body></html>
