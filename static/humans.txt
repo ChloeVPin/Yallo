@@ -1,0 +1,17 @@
+/* SITE */
+Yallo! An icon specimen
+{{url}}/
+Contact: {{contact}}
+Last update: {{date}}
+
+/* LICENCE */
+Icons and site code: MIT, {{url}}/LICENSE.txt
+Source: https://github.com/ChloeVPin/yallo
+
+/* THANKS */
+Typeface: Allo by Josh Puckett, https://allo.joshpuckett.me/
+Typeface licence: SIL Open Font License 1.1, {{url}}/assets/allo/OFL.txt
+
+/* BUILT WITH */
+HTML, CSS, SVG and JavaScript.
+No frameworks, no trackers, no cookies.

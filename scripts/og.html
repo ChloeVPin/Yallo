@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Yallo share image, 1200 by 630</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    html{scrollbar-gutter:auto;overflow:hidden}
+    body{width:1200px;height:630px;position:relative;overflow:hidden;background:var(--paper)}
+    .lead,.answer{position:absolute;display:flex;align-items:center;line-height:1;white-space:nowrap;letter-spacing:-.016em}
+    .lead{left:52px;top:24px;font-size:292px;font-weight:850;font-variation-settings:"ROND" 80;color:#e63f1e}
+    .lead svg{width:1.107em;height:1.107em;margin-left:-.02em;translate:0 .19em}
+    .answer{right:56px;top:364px;font-size:150px;font-weight:200;font-variation-settings:"ROND" 30;color:#4a3fd0}
+    .answer svg{width:.8em;height:.8em;margin-left:.09em}
+    .note{position:absolute;left:56px;right:56px;bottom:44px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:22px;font-size:25px;letter-spacing:-.018em;color:var(--muted)}
+    .note strong{color:var(--ink);font-weight:650}
+    #strip{display:flex;gap:22px;color:var(--ink)}
+  </style>
+</head>
+<body>
+  <div class="lead"><span>Yallo!</span><i id="wave"></i></div>
+  <div class="answer"><span>icons</span><i id="fold"></i></div>
+  <div class="note"><p><strong>The Yallo specimen.</strong> Original SVG icons in three weights.</p><div id="strip"></div></div>
+  <script src="../drawings.js"></script><script src="../icons.js"></script>
+  <script>
+    const pick = name => iconFamily.find(icon => icon.name === name);
+    document.getElementById('wave').outerHTML = iconSVG(pick('Tide'), .8);
+    document.getElementById('fold').outerHTML = iconSVG(pick('Fold'), 1.5);
+    document.getElementById('strip').innerHTML = ['Cup', 'Envelope', 'Crescent', 'Layers', 'Ember', 'Camera', 'Leaf', 'Key'].map(name => iconSVG(pick(name), 1.15, 30)).join('');
+  </script>
+</body></html>

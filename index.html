@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yallo! An icon specimen</title>
+  <meta name="description" content="Yallo is a family of {{count}} original SVG icons, each drawn as pen strokes on a 16-unit grid in three weights. Free and open source.">
+  <meta name="theme-color" content="#fbfaf7"><meta name="color-scheme" content="light">
+  <link rel="canonical" href="{{url}}/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Yallo!"><meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Yallo! An icon specimen"><meta property="og:description" content="{{count}} original SVG icons in three weights, drawn as pen strokes on a 16-unit grid. Free and open source.">
+  <meta property="og:url" content="{{url}}/"><meta property="og:image" content="{{url}}/assets/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yallo! in heavy red type beside a wave drawn in one line, with the word icons and a row of small line icons below.">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Yallo! An icon specimen"><meta name="twitter:description" content="{{count}} original SVG icons in three weights, drawn as pen strokes on a 16-unit grid. Free and open source.">
+  <meta name="twitter:image" content="{{url}}/assets/og.png"><meta name="twitter:image:alt" content="Yallo! in heavy red type beside a wave drawn in one line, with the word icons and a row of small line icons below.">
+  <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/allo/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"{{url}}/#site","url":"{{url}}/","name":"Yallo!","description":"An interactive specimen for the Yallo icon family.","inLanguage":"en"},{"@type":"CreativeWork","@id":"{{url}}/#icons","name":"Yallo icons","url":"{{url}}/","image":"{{url}}/assets/og.png","description":"A family of {{count}} original SVG icons in three stroke weights, drawn as pen strokes on a 16-unit grid.","genre":"Icon set","isAccessibleForFree":true,"license":"https://opensource.org/license/mit","codeRepository":"https://github.com/ChloeVPin/yallo"}]}</script>
+</head>
+<body>
+<a class="skip" href="#collection">Skip to the collection</a>
+<header class="page mast"><a href="#top" class="brand" aria-label="Yallo home">Yallo!</a><nav aria-label="Main navigation"><a href="#workbench">The line</a><a href="#collection">Icon index</a></nav><a class="pill dark" href="#buy">Get the pack</a></header>
+<main id="top">
+  <section class="page opening" aria-labelledby="title"><h1 class="sr" id="title">Yallo! An interactive icon specimen</h1>
+    <div id="poster" role="group" aria-label="Select a word to inspect its icon"></div>
+    <div class="caption"><p><strong>The Yallo specimen.</strong> Select a word to explore its icon.</p><button class="pill shuffle" id="shuffle"><span id="shuffleIcon" aria-hidden="true"></span> Shuffle specimen</button></div>
+  </section>
+  <section id="workbench" class="line" aria-labelledby="benchTitle">
+    <div class="stage"><div class="page stageGrid">
+      <div class="night" aria-hidden="true"></div>
+      <div class="act weighAct"><h2 id="benchTitle">Follow <br>the line.</h2><p>A 16-unit grid, a round tip, and room for each bend. Drag across the drawing to change its weight.</p>
+        <div class="weights" role="group" aria-label="Stroke weight presets"><button data-weight=".8">Light</button><button data-weight="1.15">Regular</button><button data-weight="1.5">Bold</button><i class="under"></i></div>
+      </div>
+      <div class="plotWrap"><div id="plot" class="gridded" role="slider" tabindex="0" aria-label="Stroke weight" aria-valuemin="0.8" aria-valuemax="1.5"><div class="guides"><div class="paper"></div></div><div id="glyphBox"></div></div>
+        <div class="plotMeta"><span><b id="workName">Ribbon</b><span class="scale" id="plotWeight">1.15</span></span><button id="gridToggle" aria-pressed="true">Guides on</button></div>
+      </div>
+      <div class="act smallAct"><h2 id="contextTitle">At actual size.</h2><p>The same curves in a desktop menu.<br>Pick a row to draw it large.</p></div>
+      <div class="miniMenu"><h3>Workspace</h3><div id="menuRows" role="group" aria-label="Choose a drawing"></div></div>
+    </div></div>
+  </section>
+  <section class="page library" id="collection" aria-labelledby="libTitle"><div class="sectionHead"><h2 id="libTitle">Icon index<span id="tally" data-count>40</span></h2><div class="size" id="size" role="radiogroup" aria-label="Preview size in pixels"><span aria-hidden="true">Preview size</span><label><input class="sr" type="radio" name="size" value="16"><span>16</span></label><label><input class="sr" type="radio" name="size" value="24"><span>24</span></label><label><input class="sr" type="radio" name="size" value="32" checked><span>32</span></label><label><input class="sr" type="radio" name="size" value="48"><span>48</span></label></div></div>
+    <div class="tools" id="tools"><div id="filters" role="group" aria-label="Filter by category"></div><label class="search"><span id="searchIcon"></span><input id="query" type="search" aria-label="Find an icon" placeholder="Find an icon"></label></div>
+    <div id="grid"></div><p id="empty" hidden>No matching icons. Try another word or category.</p><p id="resultCount" role="status" class="sr"></p>
+    <noscript><p>The index is drawn with JavaScript. These are the icons in the family.</p><!--icons--></noscript>
+  </section>
+</main>
+<footer class="closing" id="buy"><div class="page closingIn">
+  <div class="calloutBox"><h2 class="callout" id="callout" aria-label="Get the pack"><span>Get the</span><span>pack<i id="closingWave" aria-hidden="true"></i></span></h2><a class="pill soon" href="yallo-icons.zip" download>Free download</a></div>
+  <div class="foot"><div><span class="brand">Yallo!</span><p><span data-count>40</span> drawings · 3 weights · <span data-count="3">120</span> SVGs · <a href="LICENSE.txt">MIT licence</a> · <a href="https://github.com/ChloeVPin/yallo">GitHub</a></p></div><p>Typeset in <a href="https://allo.joshpuckett.me/">Allo by Josh Puckett</a></p></div>
+</div></footer>
+<dialog id="detail" aria-labelledby="detailName"><div class="posterBg" id="posterBg"></div>
+  <div class="page posterIn">
+    <div class="posterTop rise"><span id="detailCategory"></span><span class="posterNav"><button id="prev" aria-label="Previous icon"></button><button id="next" aria-label="Next icon"></button><button id="close" aria-label="Close icon poster" autofocus></button></span></div>
+    <div class="posterMid"><h2 class="posterLead" id="posterLead"><span class="rise" id="detailName"></span><i id="detailArt" aria-hidden="true"></i></h2></div>
+    <div class="posterBottom"><div class="weights rise" role="group" aria-label="Stroke weight presets" style="--i:1"><button data-weight=".8">Light</button><button data-weight="1.15">Regular</button><button data-weight="1.5">Bold</button><i class="under"></i></div><div class="sizes rise" id="sizes" role="img" aria-label="Shown at 16, 24, 32 and 48 pixels" style="--i:2"></div></div>
+    <div class="posterFoot rise" style="--i:3"><p>One of <span data-count>40</span> drawings, free to use.</p><a id="save" class="pill dark" href="#buy">Get the pack</a></div>
+  </div></dialog>
+<script src="drawings.js"></script><script src="icons.js"></script><script src="specimen.js"></script>
+</body></html>
