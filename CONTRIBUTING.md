@@ -4,7 +4,7 @@ New icons and better versions of existing ones are both welcome. This page is ab
 
 ## Before you draw
 
-Read through [`drawings.js`](drawings.js) and open the [specimen](https://getyallo.vercel.app). The existing icons are the style guide. Where they disagree with anything written here, they win.
+Read through [`drawings.js`](site/drawings.js) and open the [specimen](https://getyallo.vercel.app). The existing icons are the style guide. Where they disagree with anything written here, they win.
 
 ## How the family is drawn
 
@@ -47,7 +47,7 @@ Run `bun scripts/check.js`, then look at the icon in the specimen at all three w
 
 ## Names, categories and keywords
 
-A name is one or two plain words, 13 characters at most, with a capital on the first word only. The category must be one of the ten listed in `iconCategories` in [`icons.js`](icons.js). Keywords are 2 to 6 lowercase words that someone might type when they do not know the name.
+A name is one or two plain words, 13 characters at most, with a capital on the first word only. The category must be one of the ten listed in `iconCategories` in [`icons.js`](site/icons.js). Keywords are 2 to 6 lowercase words that someone might type when they do not know the name.
 
 ## Original work only
 

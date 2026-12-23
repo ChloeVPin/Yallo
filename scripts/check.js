@@ -1,9 +1,9 @@
-// Run from the project root with Bun. Checks drawings.js against what the site and the pack rely on.
-// Categories come from iconCategories in icons.js.
+// Run from the project root with Bun. Checks site/drawings.js against what the site and the pack rely on.
+// Categories come from iconCategories in site/icons.js.
 import { runInNewContext } from 'node:vm';
 import { readFile } from 'node:fs/promises';
 
-const sources = await Promise.all(['drawings.js', 'icons.js'].map(file => readFile(file, 'utf8')));
+const sources = await Promise.all(['site/drawings.js', 'site/icons.js'].map(file => readFile(file, 'utf8')));
 const { drawings, iconCategories: categories } = runInNewContext(sources.join('\n') + '\n;({ drawings, iconCategories })');
 const takes = { M: 2, L: 2, H: 1, V: 1, C: 6, Q: 4, A: 7, Z: 0 };
 const low = 1.5, high = 14.5;
@@ -67,7 +67,7 @@ for (const entry of drawings) {
   if (!/^[A-Z][a-z]+( [a-z]+)?$/.test(name) || name.length > 13) fault('a name is one or two plain words, 13 characters at most, capital on the first only');
   if (seen.has(name.toLowerCase())) fault('this name is used twice');
   seen.add(name.toLowerCase());
-  if (!(category in tally)) fault(`unknown category ${category}; the list is iconCategories in icons.js`);
+  if (!(category in tally)) fault(`unknown category ${category}; the list is iconCategories in site/icons.js`);
   else {
     tally[category]++;
     if (categories.indexOf(category) < reached) fault(`${category} entries must sit together, in the order of iconCategories`);

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><title>Yallo README images</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../site/style.css">
   <style>
     /* Images for README.md, drawn at twice their size. Open with ?shot=hero or ?shot=sheet, and &theme=dark for GitHub's dark page.
        Capture a 2400 px wide viewport; the body reports the height to use in its data-height. */
@@ -25,7 +25,7 @@
   </style>
 </head>
 <body>
-  <script src="../drawings.js"></script><script src="../icons.js"></script>
+  <script src="../site/drawings.js"></script><script src="../site/icons.js"></script>
   <script>
     const ask = new URLSearchParams(location.search), pick = name => iconFamily.find(icon => icon.name === name);
     document.documentElement.classList.toggle('dark', ask.get('theme') === 'dark');

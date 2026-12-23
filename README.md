@@ -1,4 +1,4 @@
-<img src="assets/icon-192.png" alt="Yallo" width="64">
+<img src="site/assets/icon-192.png" alt="Yallo" width="64">
 
 # Yallo
 
@@ -27,7 +27,7 @@ There is no package yet. Copy the files you need, or take the zip.
 
 ## Add an icon
 
-The whole family lives in [`drawings.js`](drawings.js). Add one entry, then:
+The whole family lives in [`drawings.js`](site/drawings.js). Add one entry, then:
 
 ```sh
 bun scripts/check.js   # path grammar, grid, bounds, names
@@ -40,7 +40,7 @@ bun scripts/check.js   # path grammar, grid, bounds, names
 The specimen is plain HTML, CSS, and JavaScript. Nothing to install, nothing to compile.
 
 ```sh
-python3 -m http.server 4175   # then open http://localhost:4175
+python3 -m http.server 4175 -d site   # then open http://localhost:4175
 bun scripts/build.js         # rebuild icons/ and the zip from drawings.js
 bun scripts/site.js          # assemble the published site in dist/
 ```
@@ -49,4 +49,4 @@ bun scripts/site.js          # assemble the published site in dist/
 
 [MIT](LICENSE.txt): use, change, and ship them, no credit needed. If you pass on the icon files, keep the licence with them.
 
-The site is set in [Allo](https://allo.joshpuckett.me/) by Josh Puckett (SIL OFL 1.1, [`assets/allo`](assets/allo)).
+The site is set in [Allo](https://allo.joshpuckett.me/) by Josh Puckett (SIL OFL 1.1, [`site/assets/allo`](site/assets/allo)).

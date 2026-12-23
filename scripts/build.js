@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 
-const sources = await Promise.all(['drawings.js', 'icons.js'].map(file => readFile(file, 'utf8')));
+const sources = await Promise.all(['site/drawings.js', 'site/icons.js'].map(file => readFile(file, 'utf8')));
 const { iconFamily, iconSVG } = runInNewContext(sources.join('\n') + '\n;({ iconFamily, iconSVG })');
 const presets = [['light', 0.8], ['regular', 1.15], ['bold', 1.5]];
 const files = [];

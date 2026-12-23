@@ -1,11 +1,11 @@
 // Run from the project root with Bun. Assembles the public site in dist/:
-// the specimen, the files in static/ with the settings from site.json filled in,
+// the specimen in site/, the files in site/static/ with the settings from site/site.json filled in,
 // the licence and the zip of icons. Run scripts/build.js first so the zip is current.
 import { runInNewContext } from 'node:vm';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 
-const site = JSON.parse(await readFile('site.json', 'utf8'));
-const sources = await Promise.all(['drawings.js', 'icons.js'].map(file => readFile(file, 'utf8')));
+const site = JSON.parse(await readFile('site/site.json', 'utf8'));
+const sources = await Promise.all(['site/drawings.js', 'site/icons.js'].map(file => readFile(file, 'utf8')));
 const { iconFamily } = runInNewContext(sources.join('\n') + '\n;({ iconFamily })');
 const groups = Map.groupBy(iconFamily, icon => icon.category);
 const count = iconFamily.length;
@@ -28,19 +28,20 @@ const stamp = (text, file) => text.replace(/\{\{(\w+)\}\}/g, (token, key) => {
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist');
-for (const file of ['style.css', 'specimen.js', 'drawings.js', 'icons.js', 'LICENSE.txt', 'yallo-icons.zip']) await cp(file, 'dist/' + file);
-await cp('assets', 'dist/assets', { recursive: true });
+for (const file of ['style.css', 'specimen.js', 'drawings.js', 'icons.js']) await cp('site/' + file, 'dist/' + file);
+for (const file of ['LICENSE.txt', 'yallo-icons.zip']) await cp(file, 'dist/' + file);
+await cp('site/assets', 'dist/assets', { recursive: true });
 
 const list = [...groups].map(([name, icons]) => `<h3>${name}</h3><p>${icons.map(icon => icon.name).join(', ')}</p>`).join('');
-const page = stamp(await readFile('index.html', 'utf8'), 'index.html')
+const page = stamp(await readFile('site/index.html', 'utf8'), 'index.html')
   .replace(/(data-count(?:="(\d+)")?>)[^<]*/g, (_, open, times) => open + count * (times || 1))
   .replace('<!--icons-->', list);
 await writeFile('dist/index.html', page);
 
 const text = /\.(txt|xml|html|webmanifest|json|svg)$/;
-for (const entry of await readdir('static', { recursive: true, withFileTypes: true })) {
+for (const entry of await readdir('site/static', { recursive: true, withFileTypes: true })) {
   if (!entry.isFile() || entry.name === '.DS_Store') continue;
-  const from = `${entry.parentPath}/${entry.name}`, to = 'dist' + from.slice('static'.length);
+  const from = `${entry.parentPath}/${entry.name}`, to = 'dist' + from.slice('site/static'.length);
   await mkdir(to.slice(0, to.lastIndexOf('/')), { recursive: true });
   if (text.test(entry.name)) await writeFile(to, stamp(await readFile(from, 'utf8'), from));
   else await cp(from, to);

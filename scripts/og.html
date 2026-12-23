@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><title>Yallo share image, 1200 by 630</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../site/style.css">
   <style>
     html{scrollbar-gutter:auto;overflow:hidden}
     body{width:1200px;height:630px;position:relative;overflow:hidden;background:var(--paper)}
@@ -20,7 +20,7 @@
   <div class="lead"><span>Yallo!</span><i id="wave"></i></div>
   <div class="answer"><span>icons</span><i id="fold"></i></div>
   <div class="note"><p><strong>The Yallo specimen.</strong> Original SVG icons in three weights.</p><div id="strip"></div></div>
-  <script src="../drawings.js"></script><script src="../icons.js"></script>
+  <script src="../site/drawings.js"></script><script src="../site/icons.js"></script>
   <script>
     const pick = name => iconFamily.find(icon => icon.name === name);
     document.getElementById('wave').outerHTML = iconSVG(pick('Tide'), .8);
