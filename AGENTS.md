@@ -6,6 +6,7 @@
 - Counts are never typed by hand: mark a number with `data-count` (or `data-count="3"` for three per icon) in HTML, use `{{count}}`/`{{svgs}}` in `static/` and the head.
 - An entry in `drawings.js` is `["Name", "Category", "path", "keywords"]`. Categories and their order on the site are `iconCategories` in `icons.js`; entries of a category sit together in that order. Keywords are 2 to 6 lowercase words that search matches by prefix; the name is matched anywhere.
 - `bun scripts/check.js` validates `drawings.js` (path grammar, 0.05 grid, bounds, names, categories, keywords). Run it after any change to the drawings.
+- `.github/workflows/check.yml` runs `check.js`, then `build.js`, and fails if `icons/` or `docs/` differ from what is committed.
 - `README.md` shows one strip of icons, `docs/icons-light.svg` and `docs/icons-dark.svg`. `scripts/build.js` writes both from the names in its `strip` list; do not edit them by hand. The README's first sentence carries the icon count: change it when icons are added.
 - Share image and app icons are screenshots of `scripts/og.html` (1200x630) and `scripts/icon.html` (512x512), saved to `site/assets/og.png` and `site/assets/icon-512.png`; the smaller icons are resized from the 512. Retake them if the look changes.
 - Preview: `python3 -m http.server 4175 -d site`, and hard-reload after edits; the default server lets browsers cache CSS/JS. This preview has no favicon.ico, manifest, licence or zip; serve `dist/` to see the published site. The pages in `scripts/` need the project root served instead.
