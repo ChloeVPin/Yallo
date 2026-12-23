@@ -4,7 +4,7 @@
 
 Icons drawn the way you would draw them with a round-tipped pen: a few strokes on a 16-unit grid, nothing filled in. 332 icons in three weights.
 
-[See them move](https://getyallo.vercel.app) · [Download the SVGs](yallo-icons.zip)
+[See them move](https://getyallo.vercel.app) · [Download the latest release](https://github.com/ChloeVPin/Yallo/releases/latest)
 
 ## Use an icon
 
@@ -23,7 +23,7 @@ Every icon is one small SVG in [`icons/`](icons). This is `icons/regular/trash.s
 - **Size** is `width` and `height`; the drawing scales from the 16-unit viewBox.
 - **Weight** is `stroke-width`: Light 0.8, Regular 1.15, Bold 1.5.
 
-There is no package yet. Copy the files you need, or take the zip.
+There is no package yet. Copy the files you need, or take the zip from the latest release.
 
 ## Add an icon
 
