@@ -6,7 +6,6 @@
 - Counts are never typed by hand: mark a number with `data-count` (or `data-count="3"` for three per icon) in HTML, use `{{count}}`/`{{svgs}}` in `static/` and the head.
 - An entry in `drawings.js` is `["Name", "Category", "path", "keywords"]`. Categories and their order on the site are `iconCategories` in `icons.js`; entries of a category sit together in that order. Keywords are 2 to 6 lowercase words that search matches by prefix; the name is matched anywhere.
 - `bun scripts/check.js` validates `drawings.js` (path grammar, 0.05 grid, bounds, names, categories, keywords). Run it after any change to the drawings.
-- `README.md` shows four images from `docs/`, screenshots of `scripts/readme.html` (`?shot=hero` or `?shot=sheet`, with `&theme=dark` for the dark pair) at a 2400 px wide viewport, cropped to 2384 px to drop the scrollbar gutter. They carry the icon count, so retake all four when icons are added.
 - Share image and app icons are screenshots of `scripts/og.html` (1200x630) and `scripts/icon.html` (512x512), saved to `assets/og.png` and `assets/icon-512.png`; the smaller icons are resized from the 512. Retake them if the look changes.
 - Preview: serve the project root over HTTP (e.g. `python3 -m http.server 4175`) and hard-reload after edits; the default server lets browsers cache CSS/JS. The root preview has no favicon.ico or manifest; serve `dist/` to see the published site.
 - Regenerate `icons/` and `yallo-icons.zip` with `bun scripts/build.js` from the project root. Do not edit the paths in `drawings.js` for layout work.
