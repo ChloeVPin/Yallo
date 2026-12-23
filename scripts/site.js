@@ -1,6 +1,6 @@
 // Run from the project root with Bun. Assembles the public site in dist/:
 // the specimen in site/, the files in site/static/ with the settings from site/site.json filled in,
-// the licence and the zip of icons. Run scripts/build.js first so the zip is current.
+// the licence, the icons and the zip of them. Run scripts/build.js first so both are current.
 import { runInNewContext } from 'node:vm';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 
@@ -30,7 +30,7 @@ await rm('dist', { recursive: true, force: true });
 await mkdir('dist');
 for (const file of ['style.css', 'specimen.js', 'drawings.js', 'icons.js']) await cp('site/' + file, 'dist/' + file);
 for (const file of ['LICENSE.txt', 'yallo-icons.zip']) await cp(file, 'dist/' + file);
-await cp('site/assets', 'dist/assets', { recursive: true });
+for (const [from, to] of [['site/assets', 'dist/assets'], ['icons', 'dist/icons']]) await cp(from, to, { recursive: true });
 
 const list = [...groups].map(([name, icons]) => `<h3>${name}</h3><p>${icons.map(icon => icon.name).join(', ')}</p>`).join('');
 const page = stamp(await readFile('site/index.html', 'utf8'), 'index.html')

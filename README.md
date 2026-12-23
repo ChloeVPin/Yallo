@@ -15,7 +15,7 @@
 
 ## Use an icon
 
-Copy a file from [`icons/`](icons), or take the zip from the latest release. There is no package yet. This is `icons/regular/trash.svg` in a button:
+Pick one on [the site](https://getyallo.vercel.app/#collection) and press Copy SVG, or take a file from [`icons/`](icons) or the zip from the latest release. There is no package yet. This is `icons/regular/trash.svg` in a button:
 
 ```html
 <button>

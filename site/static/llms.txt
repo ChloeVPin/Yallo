@@ -13,6 +13,7 @@
 - [Specimen]({{url}}/): posters that pair words with icons; select a word to open its icon
 - [The line]({{url}}/#workbench): one icon drawn large on its grid, with a stroke weight you can change
 - [Icon index]({{url}}/#collection): all {{count}} icons, searchable, filtered by category, shown at 16, 24, 32 or 48 pixels
+- [One icon]({{url}}/icons/regular/trash.svg): each icon is at `/icons/{light,regular,bold}/{name}.svg`, its name in lowercase with hyphens for spaces
 - [Download]({{url}}/yallo-icons.zip): every SVG in all three weights, as a zip
 - [Licence]({{url}}/LICENSE.txt): the MIT licence text
 - [Source](https://github.com/ChloeVPin/yallo): the drawings, the site and the contributor guide

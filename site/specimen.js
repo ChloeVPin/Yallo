@@ -260,7 +260,7 @@ function trace(paths, icon, p, tip) {
 
 // Weight. One value for the whole site; the type takes its weight from the stroke.
 const presets = [.8, 1.15, 1.5];
-const wordSets = [...document.querySelectorAll('.weights')];
+const lineWords = $('lineWeights'), posterWords = $('posterWeights'), indexWords = $('indexWeights');
 const wordWeight = value => Math.round(lerp(300, 900, ramp(value, .8, 1.5)));
 let touched = false;
 const W = spring(1.15, paintWeight, .0004);
@@ -272,7 +272,7 @@ function setWeight(value) {
   W.set(clamp(Math.round(value * 20) / 20, .8, 1.5));
 }
 function measureWords() {
-  for (const set of wordSets) set.spots = Array.from(set.querySelectorAll('button'), button => ({x: button.offsetLeft, w: button.offsetWidth}));
+  for (const set of [lineWords, posterWords, indexWords]) set.spots = Array.from(set.querySelectorAll('button'), button => ({x: button.offsetLeft, w: button.offsetWidth}));
 }
 function paintWords(set, value) {
   const k = value < 1.15 ? ramp(value, .8, 1.15) : 1 + ramp(value, 1.15, 1.5), index = Math.min(1, Math.floor(k));
@@ -285,7 +285,8 @@ function paintWords(set, value) {
 function paintWeight(value) {
   document.documentElement.style.setProperty('--sw', value.toFixed(3));
   $('detailName').style.fontWeight = wordWeight(value);
-  paintWords(wordSets[1], value);
+  paintWords(posterWords, value);
+  paintWords(indexWords, value);
   paintLine();
 }
 for (const button of document.querySelectorAll('[data-weight]')) button.addEventListener('click', () => setWeight(Number(button.dataset.weight)));
@@ -307,7 +308,7 @@ function paintLine(t = follow.at) {
   glyph.style.setProperty('--sw', value.toFixed(3));
   put($('plotWeight'), value.toFixed(2));
   $('benchTitle').style.fontWeight = wordWeight(value);
-  paintWords(wordSets[0], value);
+  paintWords(lineWords, value);
   plot.setAttribute('aria-valuenow', value.toFixed(2));
   tip.setAttribute('r', (value / 2 + .2).toFixed(3));
   if (!pinned) {
@@ -564,7 +565,7 @@ function fitPoster() {
   glyph.style.transform = held;
   show.to = {x: box.left + box.width / 2, y: box.top + box.height / 2, w: box.width};
   measureWords();
-  paintWords(wordSets[1], W.at);
+  paintWords(posterWords, W.at);
 }
 function paintPoster(o = opening.at) {
   const glyph = art.firstChild, {from, to} = show, k = 1 - o;
@@ -590,7 +591,11 @@ function setPoster(icon, swap) {
   show.tone = tones[iconFamily.indexOf(icon) % tones.length];
   detail.style.setProperty('--tone', tint(show.tone, show.tone, 0));
   $('detailName').textContent = icon.name;
-  $('detailCategory').textContent = `${icon.category} · No. ${show.list.indexOf(icon) + 1} of ${show.list.length}`;
+  const place = show.list.indexOf(icon) + 1;
+  $('detailCategory').textContent = `${icon.category} · No. ${place} of ${show.list.length}`;
+  $('fileName').textContent = icon.id + '.svg';
+  $('posterSays').textContent = swap ? `${icon.name}, ${place} of ${show.list.length}` : '';
+  labelCopy();
   art.innerHTML = ink(icon);
   $('sizes').innerHTML = [16, 24, 32, 48].map(px => `<span>${ink(icon, px)}<b>${px}</b></span>`).join('');
   if (!swap) return;
@@ -615,22 +620,37 @@ function openPoster(icon, source) {
   opening.jump(0);
   opening.set(1);
 }
-function closePoster(home = true) {
+function closePoster() {
   if (!detail.open || show.closing) return;
   show.closing = true;
   const tile = tiles.find(tile => tile.icon === show.icon && !tile.hidden);
-  lift(home ? show.origin.icon === show.icon && show.origin.source.isConnected ? show.origin.source : tile?.firstChild : null);
-  if (!home) document.documentElement.classList.remove('locked');
+  lift(show.origin.icon === show.icon && show.origin.source.isConnected ? show.origin.source : tile?.firstChild);
   opening.set(0);
 }
 const step = by => show.closing || setPoster(show.list[(show.list.indexOf(show.icon) + by + show.list.length) % show.list.length], true);
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
 $('close').addEventListener('click', () => closePoster());
-$('save').addEventListener('click', event => {
-  event.preventDefault();
-  closePoster(false);
-  $('buy').scrollIntoView();
+// Taking an icon: the drawing on the poster, in the weight it is shown in.
+const file = () => iconSVG(show.icon, W.to) + '\n';
+let copied;
+function labelCopy(text = 'Copy SVG') {
+  clearTimeout(copied);
+  $('copy').textContent = text;
+  if (text !== 'Copy SVG') copied = setTimeout(labelCopy, 1600);
+}
+$('copy').addEventListener('click', async () => {
+  const {name} = show.icon;
+  const done = await navigator.clipboard.writeText(file()).then(() => true, () => false);
+  labelCopy(done ? 'Copied' : 'Not copied');
+  $('posterSays').textContent = done ? `${name} copied` : `${name} could not be copied. Download it instead.`;
+});
+$('save').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([file()], {type: 'image/svg+xml'}));
+  link.download = show.icon.id + '.svg';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 detail.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') step(event.key === 'ArrowLeft' ? -1 : 1);
@@ -651,7 +671,7 @@ function scrolled(event) {
   const move = event === true ? 'jump' : 'set', view = innerHeight;
   if (pinned) follow[move](clamp(-line.getBoundingClientRect().top / stage.offsetHeight, -1.2, pin + 1.2));
   entering[move](still.matches ? 1 : ramp(view - $('libTitle').getBoundingClientRect().top, 0, view * .5));
-  closing[move](still.matches ? 1 : ramp(view - $('buy').getBoundingClientRect().top, 0, Math.min($('buy').offsetHeight, view) * .92));
+  closing[move](still.matches ? 1 : ramp(view - $('pack').getBoundingClientRect().top, 0, Math.min($('pack').offsetHeight, view) * .92));
 }
 function layout() {
   const wide = !mobile.matches, wrap = plot.parentElement;
@@ -672,7 +692,8 @@ function layout() {
     fitPoster();
     paintPoster();
   }
-  paintWords(wordSets[1], W.at);
+  paintWords(posterWords, W.at);
+  paintWords(indexWords, W.at);
   if (!pinned) paintLine();
   scrolled(true);
 }
